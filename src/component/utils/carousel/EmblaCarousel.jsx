@@ -32,7 +32,32 @@ const EmblaCarousel = (props) => {
       <div className="embla__viewport " ref={emblaRef}>
         <div className="embla__container user-select-none">
           {data.map((data, index) => (
-            <Card className="embla__slide" key={index}>
+            <Card
+              className="embla__slide"
+              key={index}
+              style={{
+                opacity: data.stock <= 0 ? 0.8 : 1,
+              }}
+            >
+              {data.stock <= 0 && (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "40%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    backgroundColor: "rgba(173, 65, 65, 0.7)",
+                    color: "white",
+                    padding: "6px 12px",
+                    borderRadius: "4px",
+                    fontSize: "20px",
+                    fontWeight: "bold",
+                    zIndex: 10,
+                  }}
+                >
+                  SOLD
+                </div>
+              )}
               <Card.Img
                 variant="top"
                 className="card-img"
@@ -80,6 +105,7 @@ const EmblaCarousel = (props) => {
                   className=" btn-card"
                   target="_blank"
                   href={`https://store.armadacom.id/#/products/frontend/${data.id}`}
+                  disabled={data.stock <= 0 ? true : false}
                 >
                   Beli Sekarang
                 </Button>
