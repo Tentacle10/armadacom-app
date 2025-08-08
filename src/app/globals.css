@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #006ab5;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -19,8 +20,17 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden !important;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.brand {
+  position: absolute !important;
 }
